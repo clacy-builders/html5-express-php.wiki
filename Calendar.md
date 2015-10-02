@@ -1,3 +1,17 @@
+<style>
+table {
+	font-size: 75%;
+	float: left;
+	margin: 1em;
+}
+td, th {
+	width: 2em; border-width: 0;
+
+}
+td {
+	text-align: right;
+}
+</style>
 ```php
 $section->calendar(new DateTime('2016-01-01'), new DateTime('2017-01-01'));
 ```
