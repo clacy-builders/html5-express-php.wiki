@@ -27,11 +27,11 @@ $section->calendar('2016-01-01', '2017-01-01');
 ```
 ```html
 <section class="calendar year-2016">
-    <h1>2016</h1>
+    <h1><time>2016</time></h1>
     <table class="month-01">
         <thead>
             <tr class="month">
-                <th colspan="7">January</th>
+                <th colspan="7"><time datetime="2016-01">January</time></th>
             </tr>
             <tr class="weekdays">
                 <th>Mon</th>
@@ -86,11 +86,11 @@ $section->calendar('2016-01-01', '2016-02-01', 'FR');
 ```
 ```html
 <section class="calendar year-2016">
-    <h1>2016</h1>
+    <h1><time>2016</time></h1>
     <table class="month-01">
         <thead>
             <tr class="month">
-                <th colspan="7">janvier</th>
+                <th colspan="7"><time datetime="2016-01">janvier</time></th>
             </tr>
             <tr class="weekdays">
                 <th>lun.</th>
@@ -119,11 +119,11 @@ $section->calendar('2016-01-01', '2016-02-01', 'US', $holidays);
 ```
 ```html
 <section class="calendar year-2016">
-    <h1>2016</h1>
+    <h1><time>2016</time></h1>
     <table class="month-01">
         <thead>
             <tr class="month">
-                <th colspan="7">January</th>
+                <th colspan="7"><time datetime="2016-01">January</time></th>
             </tr>
             <tr class="weekdays">
                 <th>Sun</th>
@@ -138,23 +138,36 @@ $section->calendar('2016-01-01', '2016-02-01', 'US', $holidays);
         <tbody>
             <tr>
                 <td colspan="5"></td>
+                <td><time datetime="2016-01-01" title="New Year's Day" class="fri holiday">1</time></td>
+                <td><time datetime="2016-01-02" class="sat">2</time></td>
+            </tr>
+            <tr>
+                <td><time datetime="2016-01-03" class="sun">3</time></td>
+                <td><time datetime="2016-01-04" class="mon">4</time></td>
+                <td><a href="/2016/01/05"><time datetime="2016-01-05" title="01-05-2016" class="tue posts">5</time></a></td>
+                <td><time datetime="2016-01-06" class="wed">6</time></td>
+                <td><time datetime="2016-01-07" class="thu">7</time></td>
+                <td><time datetime="2016-01-08" class="fri">8</time></td>
+                <td><time datetime="2016-01-09" class="sat">9</time></td>
 
 …
 
 ```
 
-## Shorter weekday abbreviations
+## Variant weekday names
+
+An array of length seven starting with monday.
 
 ```php
 $section->calendar('2016-01-01', '2016-02-01', 'US', null, ['M', 'T', 'W', 'T', 'F', 'S', 'S']);
 ```
 ```html
 <section class="calendar year-2016">
-    <h1>2016</h1>
+    <h1><time>2016</time></h1>
     <table class="month-01">
         <thead>
             <tr class="month">
-                <th colspan="7">January</th>
+                <th colspan="7"><time datetime="2016-01">January</time></th>
             </tr>
             <tr class="weekdays">
                 <th>S</th>
@@ -174,23 +187,55 @@ $section->calendar('2016-01-01', '2016-02-01', 'US', null, ['M', 'T', 'W', 'T', 
 
 ```
 
-## Variant month names
+A format string containing '%A' for full names.
 
 ```php
-$section->calendar('2016-07-01', '2016-08-01', 'US', null, null,
-        ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']);
+$section->calendar('2016-01-01', '2016-02-01', 'US', null, '%A');
 ```
 ```html
 <section class="calendar year-2016">
-    <h1>2016</h1>
+    <h1><time>2016</time></h1>
+    <table class="month-01">
+        <thead>
+            <tr class="month">
+                <th colspan="7"><time datetime="2016-01">January</time></th>
+            </tr>
+            <tr class="weekdays">
+                <th>Sunday</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="5"></td>
+
+…
+
+```
+
+## Variant month names
+
+You may use `%b`, `%B` or `%m`, also in combination with `%Y` or `%y`.
+
+```php
+$section->calendar('2016-07-01', '2016-08-01', 'US', null, null, '%b %Y', '');
+```
+```html
+<section class="calendar year-2016">
     <table class="month-07">
         <thead>
             <tr class="month">
-                <th colspan="7">VII</th>
+                <th colspan="7"><time datetime="2016-07">Jul 2016</time></th>
             </tr>
             <tr class="weekdays">
                 <th>Sun</th>
                 <th>Mon</th>
+                <th>Tue</th>
 
 …
 
