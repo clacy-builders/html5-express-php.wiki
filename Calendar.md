@@ -187,7 +187,7 @@ $section->calendar('2016-01-01', '2016-02-01', 'US', null, ['M', 'T', 'W', 'T', 
 
 ```
 
-A format string containing '%A' for full names.
+A format string containing `%A` for full names.
 
 ```php
 $section->calendar('2016-01-01', '2016-02-01', 'US', null, '%A');
