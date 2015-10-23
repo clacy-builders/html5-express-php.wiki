@@ -241,6 +241,52 @@ $section->calendar('2016-07-01', '2016-08-01', 'US', null, null, '%b %Y', '');
 
 ```
 
+## Display ISO 8601 week numbers
+
+```php
+$section->calendar('2016-07-01', '2016-08-01', 0, null, null, null, null, null, 'Wk');
+```
+```html
+<section class="calendar year-2016">
+    <h1><time>2016</time></h1>
+    <table class="month-07">
+        <thead>
+            <tr class="month">
+                <th colspan="8"><time datetime="2016-07">July</time></th>
+            </tr>
+            <tr class="weekdays">
+                <th class="week">Wk</th>
+                <th>Mon</th>
+                <th>Tue</th>
+                <th>Wed</th>
+                <th>Thu</th>
+                <th>Fri</th>
+                <th>Sat</th>
+                <th>Sun</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><time datetime="2016-W26" class="week">26</time></td>
+                <td colspan="4"></td>
+                <td><time datetime="2016-07-01" class="fri">1</time></td>
+                <td><time datetime="2016-07-02" class="sat">2</time></td>
+                <td><time datetime="2016-07-03" class="sun">3</time></td>
+            </tr>
+            <tr>
+                <td><time datetime="2016-W27" class="week">27</time></td>
+                <td><time datetime="2016-07-04" class="mon">4</time></td>
+                <td><time datetime="2016-07-05" class="tue">5</time></td>
+                <td><time datetime="2016-07-06" class="wed">6</time></td>
+                <td><time datetime="2016-07-07" class="thu">7</time></td>
+                <td><time datetime="2016-07-08" class="fri">8</time></td>
+                <td><time datetime="2016-07-09" class="sat">9</time></td>
+                <td><time datetime="2016-07-10" class="sun">10</time></td>
+
+…
+
+```
+
 ## CSS example
 ```css
 .calendar table {
@@ -261,5 +307,7 @@ $section->calendar('2016-07-01', '2016-08-01', 'US', null, null, '%b %Y', '');
 .calendar .sun, .calendar .holiday {
     color: #d02;
 }
+.calendar .wk {
+    color: #999;
+}
 ```
-
