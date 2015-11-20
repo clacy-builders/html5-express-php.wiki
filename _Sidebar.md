@@ -1,6 +1,6 @@
 - Tables
 - Forms
-  - Checkboxes
+  - [[Checkboxes]]
   - Radio buttons
   - Select
 - Extensions
