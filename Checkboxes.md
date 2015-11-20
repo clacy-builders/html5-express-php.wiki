@@ -1,5 +1,3 @@
-# Checkboxes
-
 ## Several checkboxes at once.
 
 ```php
