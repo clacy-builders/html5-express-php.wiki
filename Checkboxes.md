@@ -1,3 +1,21 @@
+# Checkboxes
+
+```php
+$label = $fieldset->label();
+$label->checkbox('languages[]', 'php')->setDisabled(['java', 'php']);
+$label->span('PHP');
+```
+
+The generated markup:
+
+```html
+<label>
+    <input type="checkbox" name="languages[]" value="php" disabled>
+    <span>PHP</span>
+</label>
+```
+
+
 ## Several checkboxes at once.
 
 ```php
@@ -126,3 +144,21 @@ The generated markup:
 ```
 
 
+## Checkboxes and the `required` attribute
+
+There aren't many use cases for checkboxes with the `required` attribute.
+A common one is to require users to read and agree to the terms of service.
+
+```php
+$label = 'I agree to the ' . H5::a('terms of service', '/docs/terms-of-service/');
+$form->checkboxes('agree', [null], [$label], [], true);
+```
+
+The generated markup:
+
+```html
+<label>
+    <input type="checkbox" name="agree" required>
+    <span>I agree to the <a href="/docs/terms-of-service/">terms of service</a></span>
+</label>
+```
