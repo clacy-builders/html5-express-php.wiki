@@ -1,5 +1,3 @@
-# Checkboxes
-
 ```php
 $label = $fieldset->label();
 $label->checkbox('languages[]', 'php')->setDisabled(['java', 'php']);
