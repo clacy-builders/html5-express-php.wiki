@@ -1,4 +1,5 @@
-Description of the a element:<br>
+Description of the a element:
+
 https://developers.whatwg.org/text-level-semantics.html
 
 A basic example for creating links with the `a()` method:
@@ -17,11 +18,8 @@ The generated markup:
 ## Links inside continous text
 
 ```php
-use ML_Express\HTML5\H5
-
-…
-
-$section->p('Follow this ' . H5::a('link', 'https://example.com') . '!');
+$section->p('Follow this ' .
+        Html5::c_()->a('link', 'https://example.com')->m_() . '!');
 ```
 
 The generated markup:
