@@ -1,3 +1,4 @@
+# Links
 Description of the a element:
 
 https://developers.whatwg.org/text-level-semantics.html
@@ -12,20 +13,6 @@ The generated markup:
 
 ```html
 <a href="https://example.com">example</a>
-```
-
-
-## Links inside continous text
-
-```php
-$section->p('Follow this ' .
-        Html5::c_()->a('link', 'https://example.com')->m_() . '!');
-```
-
-The generated markup:
-
-```html
-<p>Follow this <a href="https://example.com">link</a>!</p>
 ```
 
 
@@ -100,3 +87,17 @@ The generated markup:
 This link types are described at:
 
 https://developers.whatwg.org/links.html#linkTypes
+
+## Links inside continous text
+
+```php
+$section->p('Follow this ' .
+        Html5::c_()->a('link', 'https://example.com') . '!');
+```
+
+The generated markup:
+
+```html
+<p>Follow this <a href="https://example.com">link</a>!</p>
+```
+
