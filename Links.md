@@ -1,4 +1,3 @@
-# Links
 Description of the a element:
 
 https://developers.whatwg.org/text-level-semantics.html
