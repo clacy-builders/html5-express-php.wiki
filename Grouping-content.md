@@ -1,5 +1,5 @@
-# Grouping content
 https://developers.whatwg.org/grouping-content.html
+
 ## Paragraphs
 ```php
 $article->h1($title)->setClass('title');
