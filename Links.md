@@ -33,7 +33,7 @@ The generated markup:
 <a href="https://github.com/search?q=php&type=Repositories&l=PHP&s=stars&o=desc">Popular PHP repositories on GitHub</a>
 ```
 
-<a href="https://github.com/search?q=php&type=Repositories&l=PHP&s=stars&o=desc">Popular PHP repositories on GitHub</a>
+<a href="https://github.com/search?q=php&amp;type=Repositories&amp;l=PHP&amp;s=stars&amp;o=desc">Popular PHP repositories on GitHub</a>
 
 `addQuery()` is not limited to elements having a `href` attribute, you can specify a different
 attribute name.
