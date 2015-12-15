@@ -20,7 +20,6 @@ The generated markup:
 </article>
 ```
 
-
 ## Quotations
 ```php
 $article->blockquote('', 'http://quotes.example.org/s/sonnet130.html')
@@ -38,7 +37,6 @@ The generated markup:
     </blockquote>
 </article>
 ```
-
 
 ## Ordered lists
 The `ol()` method has the three parameters `$type`, `$start` and `$reversed` in this order.
@@ -80,21 +78,20 @@ The generated markup:
 
 ## Unordered lists
 ```php
-$ol = $article->ol()->li(['PHP', 'Python', 'Ruby']);
+$article->ul()->li(['PHP', 'Python', 'Ruby']);
 ```
 
 The generated markup:
 
 ```html
 <article>
-    <ol>
+    <ul>
         <li>PHP</li>
         <li>Python</li>
         <li>Ruby</li>
-    </ol>
+    </ul>
 </article>
 ```
-
 
 ## Description lists
 ```php
@@ -119,7 +116,6 @@ The generated markup:
 </article>
 ```
 
-
 ## Figures
 ```php
 $fig = $article->figure();
@@ -138,7 +134,6 @@ The generated markup:
     </figure>
 </article>
 ```
-
 
 ## Other
 Not mentioned in the examples above: `hr()`, `pre()`, `main()` and `div()`.
