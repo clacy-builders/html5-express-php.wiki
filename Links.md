@@ -30,7 +30,7 @@ $section->a('Popular PHP repositories on GitHub', 'https://github.com/search')
 The generated markup:
 
 ```html
-<a href="https://github.com/search?q=php&amp;type=Repositories&amp;l=PHP&amp;s=stars&amp;o=desc">Popular PHP repositories on GitHub</a>
+<a href="https://github.com/search?q=php&type=Repositories&l=PHP&s=stars&o=desc">Popular PHP repositories on GitHub</a>
 ```
 
 <a href="https://github.com/search?q=php&type=Repositories&l=PHP&s=stars&o=desc">Popular PHP repositories on GitHub</a>
