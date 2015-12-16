@@ -1,6 +1,7 @@
 - [[Grouping content]]
 - Text-level semantics
   - [[Links]]
+- [[Edits]]
 - Tables
 - Forms
   - [[Checkboxes]]
