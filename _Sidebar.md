@@ -1,5 +1,5 @@
 - [[Grouping content]]
-- Text-level semantics
+- [[Text-level semantics]]
   - [[Links]]
 - [[Edits]]
 - Tables
