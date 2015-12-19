@@ -1,5 +1,4 @@
 https://developers.whatwg.org/grouping-content.html
-
 ## Paragraphs
 ```php
 $article->h1($title)->setClass('title');
@@ -20,6 +19,7 @@ The generated markup:
 </article>
 ```
 
+
 ## Quotations
 ```php
 $article->blockquote('', 'http://quotes.example.org/s/sonnet130.html')
@@ -37,6 +37,7 @@ The generated markup:
     </blockquote>
 </article>
 ```
+
 
 ## Ordered lists
 The `ol()` method has the three parameters `$type`, `$start` and `$reversed` in this order.
@@ -70,11 +71,11 @@ The generated markup:
 ```
 
 ### Constants for the type attribute
- * TYPE_DECIMAL
- * TYPE_LOWER_ALPHA
- * TYPE_UPPER_ALPHA
- * TYPE_LOWER_ROMAN
- * TYPE_UPPER_ROMAN
+ * `TYPE_DECIMAL`
+ * `TYPE_LOWER_ALPHA`
+ * `TYPE_UPPER_ALPHA`
+ * `TYPE_LOWER_ROMAN`
+ * `TYPE_UPPER_ROMAN`
 
 ## Unordered lists
 ```php
@@ -92,6 +93,7 @@ The generated markup:
     </ul>
 </article>
 ```
+
 
 ## Description lists
 ```php
@@ -116,6 +118,7 @@ The generated markup:
 </article>
 ```
 
+
 ## Figures
 ```php
 $fig = $article->figure();
@@ -135,5 +138,8 @@ The generated markup:
 </article>
 ```
 
-## Other
-Not mentioned in the examples above: `hr()`, `pre()`, `main()` and `div()`.
+
+## More Html5 methods
+The following methods don't appear in the examples above:
+
+`hr()`, `pre()`, `main()` and `div()`.
