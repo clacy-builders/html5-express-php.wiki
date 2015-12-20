@@ -2,6 +2,7 @@
 - [[Text-level semantics]]
   - [[Links]]
 - [[Edits]]
+- [[Embedded content]]
 - Tables
 - Forms
   - [[Checkboxes]]
