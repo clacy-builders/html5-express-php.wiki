@@ -1,4 +1,7 @@
+# Text-level semantics
 https://developers.whatwg.org/text-level-semantics.html
+
+Some of the following examples, require a class `H5` derived from `Html5`.
 
 ## Quotations and titles of works: The `q` and `cite` elements
 ```php
@@ -253,7 +256,7 @@ The proposal is to write English, but in reverse order.
  * `DIR_RTL`
  * `DIR_AUTO`
 
-## More Html5 methods
+## More `Html5` methods
 The following methods don't appear in the examples above:
 
 `em()`, `strong()`, `small()`, `s()`, `dfn()`, `samp()`, `kbd()`, `sub()`, `sup()`, `i()`, `b()`,
