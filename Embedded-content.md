@@ -1,3 +1,4 @@
+# Embedded content
 ## Image maps
 https://developers.whatwg.org/the-map-element.html
 ```php
@@ -34,7 +35,7 @@ The generated markup:
 
 
 ### The `area` element
-The `Html5` methods for the area element `rect`, `circle` and `poly` have 9 arguments:
+The `Html5` methods for the area element `rect()`, `circle()` and `poly()` have 9 arguments:
 ```php
 $examples->circle(
         [200, 75, 50], '/docs/paul_mustermann.pdf',     // coords, href
