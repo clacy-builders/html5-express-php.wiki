@@ -289,17 +289,57 @@ $section->calendar('2016-07-01', '2016-08-01', 0, null, null, null, null, null, 
 
 ## CSS example
 ```css
+.calendar {
+    max-width: 39em;
+    margin: 0 auto;
+}
+.calendar h1 {
+    width: 100%;
+    text-align: center;
+}
 .calendar table {
-    display: inline-block;
+    display: block;
+    float: left;
+    height: 16em;
     margin: 1em;
 }
-.calendar td, .calendar th {
-    width: 2em;
-    height: 2em;
-    border-width: 0;
+.calendar thead, .calendar tbody {
+    display: block;
 }
-.calendar td {
-    text-align: right;
+.calendar tr {
+    display: block;
+    height: 2em;
+}
+.calendar td, .calendar th {
+    display: block;
+    float: left;
+    width: 2.5em;
+    height: 2em;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    line-height: 2em;
+}
+.calendar [colspan="2"] {
+    width: 5em;
+}
+.calendar [colspan="3"] {
+    width: 7.5em;
+}
+.calendar [colspan="4"] {
+    width: 10em;
+}
+.calendar [colspan="5"] {
+    width: 12.5em;
+}
+.calendar [colspan="6"] {
+    width: 15em;
+}
+.calendar [colspan="7"] {
+    width: 17.5em;
+}
+.calendar [colspan="8"] {
+    width: 20em;
 }
 .calendar .holiday, .calendar .posts {
     font-weight: bold;
@@ -307,7 +347,12 @@ $section->calendar('2016-07-01', '2016-08-01', 0, null, null, null, null, null, 
 .calendar .sun, .calendar .holiday {
     color: #d02;
 }
-.calendar .wk {
+.calendar .week {
     color: #999;
+}
+.calendar:after {
+    content: '';
+    display: table;
+    clear: both;
 }
 ```
