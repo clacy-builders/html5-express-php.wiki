@@ -1,10 +1,13 @@
-## Use the Calendar trait
+# Calendars
+
+## Insert the `Calendar` trait
 
 ```php
 require_once 'vendor/autoload.php';
 
 use \ML_Express\HTML5\Html5;
-use \ML_Express\HTML5\Calendar;
+use \ML_Express\HTML5\Extensions\Calendar;
+use \ML_Express\Calendar\Calendar as Cal;
 
 class AcmeHtml extends Html5
 {
@@ -14,17 +17,22 @@ class AcmeHtml extends Html5
 }
 ```
 
+
 ## A calendar for the year 2016
 
 ```php
-$section->calendar(new DateTime('2016-01-01'), new DateTime('2017-01-01'));
+$section->calendar(Cal::span('2016-01-01', '2016-12-31'));
 ```
+
 
 or shorter:
 
 ```php
-$section->calendar('2016-01-01', '2017-01-01');
+$section->calendar(Cal::year(2016));
 ```
+
+The generated markup:
+
 ```html
 <section class="calendar year-2016">
     <h1><time>2016</time></h1>
@@ -46,44 +54,91 @@ $section->calendar('2016-01-01', '2017-01-01');
         <tbody>
             <tr>
                 <td colspan="4"></td>
-                <td><time datetime="2016-01-01" class="fri">1</time></td>
-                <td><time datetime="2016-01-02" class="sat">2</time></td>
-                <td><time datetime="2016-01-03" class="sun">3</time></td>
+                <td class="fri"><time datetime="2016-01-01">1</time></td>
+                <td class="sat"><time datetime="2016-01-02">2</time></td>
+                <td class="sun"><time datetime="2016-01-03">3</time></td>
             </tr>
             <tr>
-                <td><time datetime="2016-01-04" class="mon">4</time></td>
-                <td><time datetime="2016-01-05" class="tue">5</time></td>
-                <td><time datetime="2016-01-06" class="wed">6</time></td>
-                <td><time datetime="2016-01-07" class="thu">7</time></td>
-                <td><time datetime="2016-01-08" class="fri">8</time></td>
-                <td><time datetime="2016-01-09" class="sat">9</time></td>
-                <td><time datetime="2016-01-10" class="sun">10</time></td>
+                <td class="mon"><time datetime="2016-01-04">4</time></td>
+                <td class="tue"><time datetime="2016-01-05">5</time></td>
+                <td class="wed"><time datetime="2016-01-06">6</time></td>
+                <td class="thu"><time datetime="2016-01-07">7</time></td>
+                <td class="fri"><time datetime="2016-01-08">8</time></td>
+                <td class="sat"><time datetime="2016-01-09">9</time></td>
+                <td class="sun"><time datetime="2016-01-10">10</time></td>
             </tr>
             <tr>
-                <td><time datetime="2016-01-11" class="mon">11</time></td>
+                <td class="mon"><time datetime="2016-01-11">11</time></td>
 
 …
 
 ```
 
+
+## A calendar for the current year
+
+```php
+$section->calendar(Cal::year());
+```
+
+
+## A calendar for March 2016
+
+```php
+$section->calendar(Cal::month(3, 2016));
+```
+
+
+## A calendar for the current month
+
+```php
+$section->calendar(Cal::month());
+```
+
+
+## A calendar for the last three months
+
+Assuming that current month is March, following example prepares a calendar for the months
+January, February and March.
+
+```php
+$section->calendar(Cal::months(-3));
+```
+
+
+## A calendar for the next three months
+
+Assuming that current month is March, following example prepares a calendar for the months
+March, April and May.
+
+```php
+$section->calendar(Cal::months(3));
+```
+
+
 ## Start week with Sunday
 
 ```php
-$section->calendar('2016-01-01', '2016-02-01', 6);
+$section->calendar(Cal::month(1, 2016)->setFirstWeekday(6));
 ```
+
 
 ## Start week with Sunday as it is common in the United States
 
 ```php
-$section->calendar('2016-01-01', '2016-02-01', 'US');
+$section->calendar(Cal::month(1, 2016)->setFirstWeekday('US'));
 ```
+
 
 ## Set locale where applicable
 
 ```php
 setlocale(LC_TIME, 'fr');
-$section->calendar('2016-01-01', '2016-02-01', 'FR');
+$section->calendar(Cal::month(1, 2016)->setFirstWeekday('FR'));
 ```
+
+The generated markup:
+
 ```html
 <section class="calendar year-2016">
     <h1><time>2016</time></h1>
@@ -108,59 +163,78 @@ $section->calendar('2016-01-01', '2016-02-01', 'FR');
 
 ```
 
+
 ## Mark holidays and include links
 
+The `Day` class is required
+
 ```php
-$holidays = array(
-        '2016-01-01' => ['classes' => 'holiday', 'title' => 'New Year\'s Day'],
-        '2016-01-05' => ['link' => '/2016/01/05', 'classes' => 'posts', 'title' => '01-05-2016']
-);
-$section->calendar('2016-01-01', '2016-02-01', 'US', $holidays);
+use \ML_Express\Calendar\Day;
+
+setlocale(LC_TIME, 'de');
+$section->calendar(Cal::months(2, 1, 2016)
+        ->setFirstWeekday('DE')
+        ->addEntries([
+                (new Day('2016-01-01'))->setTitle('Neujahr'),
+                (new Day('2016-01-06'))->setTitle('Heilige Drei Könige')],
+                'holiday')
+        ->addEntries(
+                (new Day('2016-01-09'))->setTitle('About PHP')->setLink('/php'),
+                'post'));
 ```
+
+The generated markup:
+
 ```html
 <section class="calendar year-2016">
     <h1><time>2016</time></h1>
     <table class="month-01">
         <thead>
             <tr class="month">
-                <th colspan="7"><time datetime="2016-01">January</time></th>
+                <th colspan="7"><time datetime="2016-01">Januar</time></th>
             </tr>
             <tr class="weekdays">
-                <th>Sun</th>
-                <th>Mon</th>
-                <th>Tue</th>
-                <th>Wed</th>
-                <th>Thu</th>
-                <th>Fri</th>
-                <th>Sat</th>
+                <th>Mo</th>
+                <th>Di</th>
+                <th>Mi</th>
+                <th>Do</th>
+                <th>Fr</th>
+                <th>Sa</th>
+                <th>So</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td colspan="5"></td>
-                <td><time datetime="2016-01-01" title="New Year's Day" class="fri holiday">1</time></td>
-                <td><time datetime="2016-01-02" class="sat">2</time></td>
+                <td colspan="4"></td>
+                <td class="fri holiday"><time datetime="2016-01-01" title="Neujahr">1</time></td>
+                <td class="sat"><time datetime="2016-01-02">2</time></td>
+                <td class="sun"><time datetime="2016-01-03">3</time></td>
             </tr>
             <tr>
-                <td><time datetime="2016-01-03" class="sun">3</time></td>
-                <td><time datetime="2016-01-04" class="mon">4</time></td>
-                <td><a href="/2016/01/05"><time datetime="2016-01-05" title="01-05-2016" class="tue posts">5</time></a></td>
-                <td><time datetime="2016-01-06" class="wed">6</time></td>
-                <td><time datetime="2016-01-07" class="thu">7</time></td>
-                <td><time datetime="2016-01-08" class="fri">8</time></td>
-                <td><time datetime="2016-01-09" class="sat">9</time></td>
+                <td class="mon"><time datetime="2016-01-04">4</time></td>
+                <td class="tue"><time datetime="2016-01-05">5</time></td>
+                <td class="wed holiday"><time datetime="2016-01-06" title="Heilige Drei Könige">6</time></td>
+                <td class="thu"><time datetime="2016-01-07">7</time></td>
+                <td class="fri"><time datetime="2016-01-08">8</time></td>
+                <td class="sat post"><a href="/php"><time datetime="2016-01-09" title="About PHP">9</time></a></td>
 
 …
 
 ```
 
+
 ## Variant weekday names
 
-An array of length seven starting with monday.
+### An array of length seven starting with monday.
 
 ```php
-$section->calendar('2016-01-01', '2016-02-01', 'US', null, ['M', 'T', 'W', 'T', 'F', 'S', 'S']);
+$section->calendar(Cal::month(1, 2016)
+        ->setFirstWeekday('US')
+        ->setWeekdayFormat(['M', 'T', 'W', 'T', 'F', 'S', 'S']));
 ```
+
+The generated markup:
+
 ```html
 <section class="calendar year-2016">
     <h1><time>2016</time></h1>
@@ -187,11 +261,17 @@ $section->calendar('2016-01-01', '2016-02-01', 'US', null, ['M', 'T', 'W', 'T', 
 
 ```
 
-A format string containing `%A` for full names.
+
+### A format string containing `%A` for full names.
 
 ```php
-$section->calendar('2016-01-01', '2016-02-01', 'US', null, '%A');
+$section->calendar(Cal::month(1, 2016)
+        ->setFirstWeekday('US')
+        ->setWeekdayFormat('%A'));
 ```
+
+The generated markup:
+
 ```html
 <section class="calendar year-2016">
     <h1><time>2016</time></h1>
@@ -218,13 +298,20 @@ $section->calendar('2016-01-01', '2016-02-01', 'US', null, '%A');
 
 ```
 
+
 ## Variant month names
 
 You may use `%b`, `%B` or `%m`, also in combination with `%Y` or `%y`.
 
 ```php
-$section->calendar('2016-07-01', '2016-08-01', 'US', null, null, '%b %Y', '');
+$section->calendar(Cal::months(2, 7, 2016)
+        ->setFirstWeekday('US')
+        ->setMonthFormat('%b %Y')
+        ->setYearFormat(''));
 ```
+
+The generated markup:
+
 ```html
 <section class="calendar year-2016">
     <table class="month-07">
@@ -241,13 +328,17 @@ $section->calendar('2016-07-01', '2016-08-01', 'US', null, null, '%b %Y', '');
 
 ```
 
+
 ## Display ISO 8601 week numbers
 
 ```php
-$section->calendar('2016-07-01', '2016-08-01', 0, null, null, null, null, null, 'Wk');
+$section->calendar(Cal::months(2, 7, 2016), 'Wk')->setClass('iso');
 ```
+
+The generated markup:
+
 ```html
-<section class="calendar year-2016">
+<section class="calendar year-2016 iso">
     <h1><time>2016</time></h1>
     <table class="month-07">
         <thead>
@@ -267,31 +358,36 @@ $section->calendar('2016-07-01', '2016-08-01', 0, null, null, null, null, null, 
         </thead>
         <tbody>
             <tr>
-                <td><time datetime="2016-W26" class="week">26</time></td>
+                <td class="week"><time datetime="2016-W26">26</time></td>
                 <td colspan="4"></td>
-                <td><time datetime="2016-07-01" class="fri">1</time></td>
-                <td><time datetime="2016-07-02" class="sat">2</time></td>
-                <td><time datetime="2016-07-03" class="sun">3</time></td>
+                <td class="fri"><time datetime="2016-07-01">1</time></td>
+                <td class="sat"><time datetime="2016-07-02">2</time></td>
+                <td class="sun"><time datetime="2016-07-03">3</time></td>
             </tr>
             <tr>
-                <td><time datetime="2016-W27" class="week">27</time></td>
-                <td><time datetime="2016-07-04" class="mon">4</time></td>
-                <td><time datetime="2016-07-05" class="tue">5</time></td>
-                <td><time datetime="2016-07-06" class="wed">6</time></td>
-                <td><time datetime="2016-07-07" class="thu">7</time></td>
-                <td><time datetime="2016-07-08" class="fri">8</time></td>
-                <td><time datetime="2016-07-09" class="sat">9</time></td>
-                <td><time datetime="2016-07-10" class="sun">10</time></td>
+                <td class="week"><time datetime="2016-W27">27</time></td>
+                <td class="mon"><time datetime="2016-07-04">4</time></td>
+                <td class="tue"><time datetime="2016-07-05">5</time></td>
+                <td class="wed"><time datetime="2016-07-06">6</time></td>
+                <td class="thu"><time datetime="2016-07-07">7</time></td>
+                <td class="fri"><time datetime="2016-07-08">8</time></td>
+                <td class="sat"><time datetime="2016-07-09">9</time></td>
+                <td class="sun"><time datetime="2016-07-10">10</time></td>
 
 …
 
 ```
 
+
 ## CSS example
 ```css
+
 .calendar {
     max-width: 39em;
-    margin: 0 auto;
+    margin: 0 auto; background: #e5eaef;
+}
+.calendar.iso {
+    max-width: 44em;
 }
 .calendar h1 {
     width: 100%;
@@ -301,7 +397,7 @@ $section->calendar('2016-07-01', '2016-08-01', 0, null, null, null, null, null, 
     display: block;
     float: left;
     height: 16em;
-    margin: 1em;
+    margin: 1em; background: #e0e5ea;
 }
 .calendar thead, .calendar tbody {
     display: block;
@@ -350,7 +446,7 @@ $section->calendar('2016-07-01', '2016-08-01', 0, null, null, null, null, null, 
 .calendar .week {
     color: #999;
 }
-.calendar:after {
+.calendar:after, .calendar:before {
     content: '';
     display: table;
     clear: both;
