@@ -1,5 +1,3 @@
-# Calendars
-
 ## Insert the `Calendar` trait
 
 ```php
