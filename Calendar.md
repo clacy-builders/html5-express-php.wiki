@@ -164,21 +164,17 @@ The generated markup:
 
 ## Mark holidays and include links
 
-The `Day` class is required
+The `DateTime` class is required
 
 ```php
-use \ML_Express\Calendar\Day;
+use \ML_Express\Calendar\DateTime;
 
 setlocale(LC_TIME, 'de');
 $section->calendar(Cal::months(2, 1, 2016)
         ->setFirstWeekday('DE')
-        ->addEntries([
-                (new Day('2016-01-01'))->setTitle('Neujahr'),
-                (new Day('2016-01-06'))->setTitle('Heilige Drei Könige')],
-                'holiday')
-        ->addEntries(
-                (new Day('2016-01-09'))->setTitle('About PHP')->setLink('/php'),
-                'post'));
+        ->addEntry('2016-01-01', 'Neujahr')
+        ->addEntry('2016-01-06', 'Heilige Drei Könige')
+        ->addEntry('2016-01-09', 'About PHP', '/php', 'post'));
 ```
 
 The generated markup:
@@ -382,7 +378,7 @@ The generated markup:
 
 .calendar {
     max-width: 39em;
-    margin: 0 auto; background: #e5eaef;
+    margin: 0 auto;
 }
 .calendar.iso {
     max-width: 44em;
@@ -395,7 +391,7 @@ The generated markup:
     display: block;
     float: left;
     height: 16em;
-    margin: 1em; background: #e0e5ea;
+    margin: 1em;
 }
 .calendar thead, .calendar tbody {
     display: block;
@@ -450,3 +446,4 @@ The generated markup:
     clear: both;
 }
 ```
+
